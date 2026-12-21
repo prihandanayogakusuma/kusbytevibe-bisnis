@@ -15,7 +15,7 @@ export const COMPANY_INFO = {
   tagline: 'IT & Network Solutions',
   description:
     'Jasa pembuatan website, toko online, dan aplikasi kustom, plus instalasi jaringan MikroTik dan Cisco, Wi-Fi, dan CCTV. Satu tim, dari kode sampai kabel.',
-  siteUrl: 'https://kusbytevibe.my.id', // tanpa garis miring di akhir
+  siteUrl: 'https://www.kusbytevibe.my.id', // tanpa garis miring di akhir
   email: 'prihandana99@gmail.com',
   phoneDisplay: '0858-8666-6212', // samakan dengan WHATSAPP_NUMBER
   webArea: 'Seluruh Indonesia', // website dan aplikasi, dikerjakan online

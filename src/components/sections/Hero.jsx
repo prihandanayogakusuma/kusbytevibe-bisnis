@@ -1,10 +1,10 @@
-import { Calculator, CalendarCheck } from 'lucide-react'
+import { Calculator, CalendarCheck, Cctv, CodeXml, Wifi } from 'lucide-react'
 import Photo from '../ui/Photo.jsx'
 
-const SYSTEMS = [
-  { name: 'Web & App Deployment', status: 'OPTIMAL (24ms)' },
-  { name: 'MikroTik Dual-WAN Failover', status: 'ACTIVE' },
-  { name: 'NVR IP Camera + UPS Backup', status: '24/7 SECURED' },
+const HIGHLIGHTS = [
+  { icon: CodeXml, text: 'Website & aplikasi, seluruh Indonesia' },
+  { icon: Wifi, text: 'Wi-Fi & jaringan dengan jalur cadangan' },
+  { icon: Cctv, text: 'CCTV yang bisa dipantau dari HP' },
 ]
 
 export default function Hero() {
@@ -42,14 +42,11 @@ export default function Hero() {
             fetchPriority="high"
             className="aspect-[4/3] w-full rounded-2xl lg:aspect-square"
           />
-          <ul className="relative mx-3 -mt-12 rounded-xl border border-line bg-canvas px-4 py-1 shadow-xl shadow-shade/40 sm:mx-6" aria-label="Contoh tampilan pemantauan sistem">
-            {SYSTEMS.map(({ name, status }) => (
-              <li key={name} className="flex flex-wrap items-center justify-between gap-x-3 border-b border-line/70 py-2.5 text-sm last:border-0">
-                <span className="text-body">{name}</span>
-                <span className="flex items-center gap-2 font-mono text-xs font-semibold text-ok">
-                  <span className="size-2 rounded-full bg-current" aria-hidden="true" />
-                  {status}
-                </span>
+          <ul className="relative mx-3 -mt-12 rounded-xl border border-line bg-canvas px-4 py-1 shadow-xl shadow-shade/40 sm:mx-6">
+            {HIGHLIGHTS.map(({ icon: Icon, text }) => (
+              <li key={text} className="flex items-center gap-3 border-b border-line/70 py-3 text-sm font-semibold text-heading last:border-0">
+                <Icon className="size-5 shrink-0 text-accent" aria-hidden="true" />
+                {text}
               </li>
             ))}
           </ul>
