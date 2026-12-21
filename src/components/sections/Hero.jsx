@@ -1,5 +1,5 @@
 import { Calculator, CalendarCheck, Cctv, CodeXml, Wifi } from 'lucide-react'
-import Photo from '../ui/Photo.jsx'
+import RevealPhoto from '../ui/RevealPhoto.jsx'
 
 const HIGHLIGHTS = [
   { icon: CodeXml, text: 'Website & aplikasi, seluruh Indonesia' },
@@ -34,13 +34,13 @@ export default function Hero() {
           </div>
         </div>
         <div>
-          <Photo
+          <RevealPhoto
             name="hero"
             srcSet="/images/hero-640.webp 640w, /images/hero.webp 1000w"
             sizes="(min-width: 1024px) 510px, 100vw"
             loading="eager"
             fetchPriority="high"
-            className="aspect-[4/3] w-full rounded-2xl lg:aspect-square"
+            className="aspect-[4/3] w-full lg:aspect-square"
           />
           <ul className="relative mx-3 -mt-12 rounded-xl border border-line bg-canvas px-4 py-1 shadow-xl shadow-shade/40 sm:mx-6">
             {HIGHLIGHTS.map(({ icon: Icon, text }) => (

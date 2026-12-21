@@ -152,3 +152,85 @@
     display: none;
   }
 }
+
+/* Logo di balik foto halaman depan. Semua gerakan mulai setelah logo terbuka penuh (data-active). */
+.logo-tilt {
+  transition: transform 0.25s ease-out;
+}
+.logo-pulse {
+  stroke-dasharray: 10 110;
+  stroke-dashoffset: 10;
+}
+.logo-ripple {
+  opacity: 0;
+}
+.logo-stage[data-active] .logo-tilt {
+  transform: perspective(700px) rotateY(calc(var(--tilt-x, 0) * 14deg)) rotateX(calc(var(--tilt-y, 0) * -14deg));
+}
+.logo-stage[data-active] .logo-half-left {
+  animation: logo-join-left 0.9s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.logo-stage[data-active] .logo-half-right {
+  animation: logo-join-right 0.9s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.logo-stage[data-active] .logo-ripple {
+  animation: logo-ripple 1.3s 0.45s ease-out;
+}
+.logo-stage[data-active] .logo-word {
+  animation: logo-word 0.6s ease-out;
+}
+.logo-stage[data-active] .logo-float {
+  animation: logo-float 5s 1s ease-in-out infinite;
+}
+.logo-stage[data-active] .logo-shine {
+  animation: logo-shine 4s 0.7s ease-in-out infinite;
+}
+.logo-stage[data-active] .logo-pulse {
+  animation: logo-pulse 2.6s linear infinite;
+}
+@keyframes logo-join-left {
+  30% {
+    transform: translate(-34px, 0);
+  }
+}
+@keyframes logo-join-right {
+  30% {
+    transform: translate(34px, 0);
+  }
+}
+@keyframes logo-ripple {
+  from {
+    opacity: 0.7;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+@keyframes logo-word {
+  45% {
+    transform: translateY(-0.35em);
+  }
+}
+@keyframes logo-float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes logo-shine {
+  45%,
+  100% {
+    transform: translateX(520px);
+  }
+}
+@keyframes logo-pulse {
+  to {
+    stroke-dashoffset: -110;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-stage[data-active] .logo-tilt {
+    transform: none;
+  }
+}
