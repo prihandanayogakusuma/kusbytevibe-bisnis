@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KusByteVibe Solutions | Jasa Website, MikroTik, Cisco & CCTV</title>
+    <meta name="description" content="Jasa pembuatan website, toko online, dan aplikasi kustom, plus instalasi MikroTik, Cisco, Wi-Fi, dan CCTV. Hitung estimasi biaya langsung, konsultasi gratis via WhatsApp." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="robots" content="index, follow" />
+    <!-- SITE_URL dan JSON_LD diisi otomatis dari src/data/catalog.js (lihat vite.config.js) -->
+    <link rel="canonical" href="%SITE_URL%/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="KusByteVibe Solutions" />
+    <meta property="og:title" content="Satu Pintu dari Kode Sampai Kabel | KusByteVibe Solutions" />
+    <meta property="og:description" content="Website, aplikasi, MikroTik, Cisco, dan CCTV dari satu tim. Hitung kisaran biayanya sekarang." />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:image" content="%SITE_URL%/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Tema dipasang sebelum halaman digambar agar tidak berkedip. Bawaan: terang. -->
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark'
+          document.querySelector('meta[name="theme-color"]').content = '#050b20'
+        }
+      } catch {}
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600..800&family=Plus+Jakarta+Sans:wght@400..800&display=swap" />
+
+    <script type="application/ld+json">"%JSON_LD%"</script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Aktifkan JavaScript untuk membuka situs KusByteVibe Solutions.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

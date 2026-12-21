@@ -1,0 +1,8 @@
+node_modules
+dist
+*.local
+.DS_Store
+
+# Internal, jangan masuk repo publik
+menunggu-izin
+prd_*.md

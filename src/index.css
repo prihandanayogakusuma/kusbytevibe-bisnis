@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Token tema. Terang adalah bawaan; gelap aktif lewat data-theme="dark" di <html>. */
+@layer base {
+  :root {
+    color-scheme: light;
+    --canvas: 255 255 255;
+    --surface: 246 249 255;
+    --band: 234 242 255;
+    --hero: 222 235 255;
+    --line: 214 224 242;
+    --line-strong: 172 188 218;
+    --heading: 13 27 64;
+    --body: 51 65 97;
+    --muted: 82 96 128;
+    --brand: 0 82 255;
+    --accent: 0 107 184;
+    --accent-strong: 0 86 153;
+    --vibe: 10 138 240;
+    --ok: 4 120 87;
+    --warn: 154 83 0;
+    --danger: 190 18 60;
+    --shade: 130 152 196;
+  }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --canvas: 5 11 32;
+    --surface: 11 21 54;
+    --band: 5 14 42;
+    --hero: 6 19 57;
+    --line: 27 41 80;
+    --line-strong: 43 60 107;
+    --heading: 255 255 255;
+    --body: 203 213 225;
+    --muted: 148 163 184;
+    --brand: 82 144 255;
+    --accent: 31 195 255;
+    --accent-strong: 124 220 255;
+    --vibe: 31 195 255;
+    --ok: 52 211 153;
+    --warn: 252 211 77;
+    --danger: 253 164 175;
+    --shade: 0 0 0;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-canvas font-sans text-body antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply text-balance font-display text-heading;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-accent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+  .section {
+    @apply py-16 sm:py-24;
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 py-3 text-center text-base leading-tight transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-blue-600 to-[#0074e8] font-bold text-white hover:from-blue-700 hover:to-blue-600;
+  }
+  .btn-secondary {
+    @apply btn border border-line-strong font-semibold text-heading hover:border-accent/50 hover:bg-surface;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-surface/80 transition-colors hover:border-accent/50;
+  }
+  .tag {
+    @apply rounded-md bg-accent/10 px-2 py-1 text-xs font-medium text-accent;
+  }
+  .field {
+    @apply min-h-12 w-full rounded-lg border border-line-strong bg-canvas px-3 py-2.5 text-base text-heading placeholder:text-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent aria-[invalid=true]:border-danger;
+  }
+  .choice {
+    @apply flex cursor-pointer items-start gap-3 rounded-lg border border-line bg-canvas/60 p-3.5 transition-colors hover:border-line-strong has-[:checked]:border-accent has-[:checked]:bg-accent/10 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent;
+  }
+}
+
+/* Lalu lintas data di kabel pada kartu monitor Hero. */
+.cable-flow {
+  stroke-dasharray: 4 8;
+  animation: cable-flow 1s linear infinite;
+}
+@keyframes cable-flow {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+
+/* Logo perusahaan yang berjalan sendiri. Bergeser tepat satu kelompok (sepertiga lebar), lalu berulang. */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+.marquee-group {
+  display: flex;
+}
+.marquee:hover .marquee-track,
+.marquee[data-paused] .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-33.3333%);
+  }
+}
+/* Pengunjung yang mematikan animasi melihat semua logo diam, tanpa salinan. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    mask-image: none;
+  }
+  .marquee-track {
+    width: auto;
+  }
+  .marquee-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.75rem;
+  }
+  .marquee-group[aria-hidden] {
+    display: none;
+  }
+}
