@@ -28,6 +28,12 @@ export const FAQ = [
       'Perangkat bergaransi resmi 1 tahun. Untuk website dan aplikasi, perbaikan bug dan maintenance mengikuti masa SLA yang tertulis di penawaran, dan bisa diperpanjang.',
   },
   {
+    id: 'terpercaya',
+    question: 'Bagaimana memastikan jasa pembuatan website ini terpercaya?',
+    answer:
+      'Semua tertulis sejak awal: penawaran resmi (BoQ) dengan rincian biaya, pembayaran bertahap dengan pelunasan setelah uji coba bersama, dan garansi serta masa maintenance di penawaran. Setelah lunas, source code, domain, hosting, dan akun admin sepenuhnya milik Anda. Contoh pekerjaan kami bisa dilihat di bagian Hasil Karya.',
+  },
+  {
     id: 'luar-kota',
     question: 'Apakah KusByteVibe melayani proyek di luar kota?',
     answer:
