@@ -6,3 +6,4 @@ dist
 # Internal, jangan masuk repo publik
 menunggu-izin
 prd_*.md
+dist-ssr

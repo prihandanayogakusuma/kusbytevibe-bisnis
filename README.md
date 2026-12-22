@@ -20,4 +20,6 @@ Cari kata `GANTI` di `src/data/`:
 - `faq.js`: kebijakan survei, garansi, dan termin
 
 Meta tag dan JSON-LD di `index.html` mengambil domain dan kontak dari `catalog.js` saat build.
+`npm run build` juga me-render halaman jadi HTML statis (`scripts/prerender.js`) supaya isinya langsung terbaca Google.
+Kode yang memakai `window`, `document`, atau `localStorage` harus ditaruh di `useEffect` atau event handler, bukan saat render.
 Jika tarif di `catalog.js` diubah, sesuaikan juga angka harapan di `src/lib/calculator.test.js`.

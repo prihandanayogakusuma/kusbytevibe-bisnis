@@ -1,11 +1,13 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
 
 const THEME_COLOR = { light: '#ffffff', dark: '#050b20' }
 
 export default function ThemeToggle() {
-  // Nilai awal dipasang oleh skrip kecil di index.html.
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme ?? 'light')
+  // HTML hasil prerender selalu dibuat dengan tema terang; tema yang dipasang skrip kecil
+  // di index.html dibaca setelah halaman hidup agar tidak bentrok saat hydrate.
+  const [theme, setTheme] = useState('light')
+  useEffect(() => setTheme(document.documentElement.dataset.theme ?? 'light'), [])
 
   const toggle = () => {
     const next = theme === 'dark' ? 'light' : 'dark'
