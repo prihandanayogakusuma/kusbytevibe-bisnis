@@ -34,6 +34,12 @@ export const FAQ = [
       'Untuk website dan aplikasi, ya. Kami melayani seluruh Indonesia karena pengerjaannya online. Instalasi jaringan dan CCTV saat ini kami layani di Jabodetabek.',
   },
   {
+    id: 'terdekat',
+    question: 'Apakah ada jasa pembuatan website dan aplikasi terdekat di Jakarta, Bogor, Depok, Tangerang, atau Bekasi?',
+    answer:
+      'Ada. Kami berbasis di Jabodetabek, jadi klien di Jakarta, Bogor, Depok, Tangerang, Tangerang Selatan, dan Bekasi bisa bertemu langsung untuk membahas website, toko online, atau aplikasinya. Di luar Jabodetabek, diskusi dan pengerjaan berjalan online lewat WhatsApp dan rapat video.',
+  },
+  {
     id: 'termin',
     question: 'Bisakah pembayaran dilakukan secara bertahap (termin)?',
     answer:

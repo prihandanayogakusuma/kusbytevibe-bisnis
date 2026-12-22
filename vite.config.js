@@ -6,9 +6,6 @@ import { getPackagePrice } from './src/lib/promo.js'
 
 const lowestPrice = Math.min(...Object.values(PACKAGES).flat().map((item) => getPackagePrice(item).price))
 
-// Kota yang dilayani untuk pemasangan di lokasi (siteArea).
-const SITE_CITIES = ['Jakarta', 'Bogor', 'Depok', 'Tangerang', 'Tangerang Selatan', 'Bekasi']
-
 const business = {
   '@type': 'ProfessionalService',
   '@id': `${COMPANY_INFO.siteUrl}/#bisnis`,
@@ -19,7 +16,7 @@ const business = {
   logo: `${COMPANY_INFO.siteUrl}/logo.png`,
   telephone: `+${WHATSAPP_NUMBER}`,
   email: COMPANY_INFO.email,
-  areaServed: [{ '@type': 'Country', name: 'Indonesia' }, ...SITE_CITIES.map((name) => ({ '@type': 'City', name }))],
+  areaServed: [{ '@type': 'Country', name: 'Indonesia' }, ...COMPANY_INFO.cities.map((name) => ({ '@type': 'City', name }))],
   knowsAbout: Object.values(SERVICES).flat().map((service) => service.title),
   address: { '@type': 'PostalAddress', addressRegion: COMPANY_INFO.region, addressCountry: 'ID' },
   priceRange: `Mulai Rp ${lowestPrice.toLocaleString('id-ID')}`,

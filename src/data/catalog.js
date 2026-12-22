@@ -20,6 +20,8 @@ export const COMPANY_INFO = {
   phoneDisplay: '0858-8666-6212', // samakan dengan WHATSAPP_NUMBER
   webArea: 'Seluruh Indonesia', // website dan aplikasi, dikerjakan online
   siteArea: 'Jabodetabek', // instalasi dan survei lokasi
+  // Kota di siteArea. Tampil di footer dan dibaca Google (JSON-LD) untuk pencarian "terdekat".
+  cities: ['Jakarta', 'Bogor', 'Depok', 'Tangerang', 'Tangerang Selatan', 'Bekasi'],
   region: 'DKI Jakarta', // GANTI: provinsi, dipakai di JSON-LD
   hours: 'Senin–Minggu, 24 jam', // ubah juga hoursSchema di bawah
   hoursSchema: {

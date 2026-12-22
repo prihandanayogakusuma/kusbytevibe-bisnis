@@ -13,7 +13,7 @@ export default function Hero() {
       <div className="container-page grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:py-24">
         <div>
           <p className="inline-block rounded-full border border-accent/30 bg-accent/10 px-3.5 py-1.5 text-xs font-semibold text-accent-strong sm:text-sm">
-            One-Stop Digital & Network Infrastructure Partner
+            Jasa Pembuatan Website, Aplikasi & Jaringan di Jabodetabek
           </p>
           <h1 className="mt-6 text-[2rem] font-extrabold leading-[1.15] tracking-tight sm:text-5xl sm:leading-[1.1]">
             Satu Pintu dari Kode Sampai Kabel: Solusi <span className="text-accent">Web & Aplikasi</span> Serta Infrastruktur{' '}

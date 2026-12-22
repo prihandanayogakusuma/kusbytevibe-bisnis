@@ -35,6 +35,8 @@ export default function Footer() {
               Website dan aplikasi: {COMPANY_INFO.webArea}
               <br />
               Jaringan dan CCTV: {COMPANY_INFO.siteArea}
+              <br />
+              <span className="text-muted">Melayani {COMPANY_INFO.cities.join(', ')}</span>
             </span>
           </p>
           <p className={row}>
