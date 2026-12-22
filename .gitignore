@@ -7,3 +7,6 @@ dist
 menunggu-izin
 prd_*.md
 dist-ssr
+
+.vercel
+.env*
