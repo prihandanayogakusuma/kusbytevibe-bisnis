@@ -16,15 +16,6 @@ const TABS = [
 
 export default function Packages({ onRequest }) {
   const [tab, setTab] = useState('web')
-  const send = useWhatsApp()
-
-  const choose = (item) => {
-    const { price: current, normalPrice, saving } = getPackagePrice(item)
-    const promo = saving > 0 ? `, ${PROMO.name.toLowerCase()} dari harga normal ${formatRupiah(normalPrice)}` : ''
-    const price = `${item.startingFrom ? 'mulai ' : ''}${formatRupiah(current)}${promo}`
-    trackEvent('package_select', { id: item.id, price: current })
-    send(buildPackageMessage(item.name, price), `package_${item.id}`)
-  }
 
   return (
     <section id="harga" className="section">
@@ -35,31 +26,7 @@ export default function Packages({ onRequest }) {
         </div>
         <div {...tabPanelProps('harga', tab)} className="mt-8 grid gap-5 lg:grid-cols-3">
           {PACKAGES[tab].map((item) => (
-            <article
-              key={item.id}
-              className={`relative flex flex-col rounded-xl border p-5 sm:p-6 ${
-                item.popular ? 'border-accent bg-surface' : 'border-line bg-surface/80 transition-colors hover:border-accent/50'
-              }`}
-            >
-              {item.popular && (
-                <p className="absolute -top-3 left-5 rounded-md bg-blue-600 px-2.5 py-1 text-xs font-bold text-white sm:left-6">Paling Diminati</p>
-              )}
-              <h3 className="text-xl font-bold leading-snug lg:min-h-14">{item.name}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted lg:min-h-12">{item.audience}</p>
-              <PackagePrice item={item} />
-              <ul className="mb-6 mt-5 space-y-2.5 border-t border-line pt-5">
-                {item.features.map((feature) => (
-                  <li key={feature} className="flex gap-2.5 leading-snug">
-                    <Check className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-              <button type="button" onClick={() => choose(item)} className={`mt-auto w-full ${item.popular ? 'btn-primary' : 'btn-secondary'}`}>
-                Pilih paket ini
-                <span className="sr-only">: {item.name}</span>
-              </button>
-            </article>
+            <PackageCard key={item.id} item={item} />
           ))}
         </div>
         {tab === 'infra' && (
@@ -72,6 +39,46 @@ export default function Packages({ onRequest }) {
         )}
       </div>
     </section>
+  )
+}
+
+/** Kartu satu paket. Dipakai di halaman utama dan halaman layanan. */
+export function PackageCard({ item }) {
+  const send = useWhatsApp()
+
+  const choose = () => {
+    const { price: current, normalPrice, saving } = getPackagePrice(item)
+    const promo = saving > 0 ? `, ${PROMO.name.toLowerCase()} dari harga normal ${formatRupiah(normalPrice)}` : ''
+    const price = `${item.startingFrom ? 'mulai ' : ''}${formatRupiah(current)}${promo}`
+    trackEvent('package_select', { id: item.id, price: current })
+    send(buildPackageMessage(item.name, price), `package_${item.id}`)
+  }
+
+  return (
+    <article
+      className={`relative flex flex-col rounded-xl border p-5 sm:p-6 ${
+        item.popular ? 'border-accent bg-surface' : 'border-line bg-surface/80 transition-colors hover:border-accent/50'
+      }`}
+    >
+      {item.popular && (
+        <p className="absolute -top-3 left-5 rounded-md bg-blue-600 px-2.5 py-1 text-xs font-bold text-white sm:left-6">Paling Diminati</p>
+      )}
+      <h3 className="text-xl font-bold leading-snug lg:min-h-14">{item.name}</h3>
+      <p className="mt-2 text-sm leading-relaxed text-muted lg:min-h-12">{item.audience}</p>
+      <PackagePrice item={item} />
+      <ul className="mb-6 mt-5 space-y-2.5 border-t border-line pt-5">
+        {item.features.map((feature) => (
+          <li key={feature} className="flex gap-2.5 leading-snug">
+            <Check className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
+            {feature}
+          </li>
+        ))}
+      </ul>
+      <button type="button" onClick={choose} className={`mt-auto w-full ${item.popular ? 'btn-primary' : 'btn-secondary'}`}>
+        Pilih paket ini
+        <span className="sr-only">: {item.name}</span>
+      </button>
+    </article>
   )
 }
 

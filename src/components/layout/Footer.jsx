@@ -2,6 +2,7 @@ import { Clock, Mail, MapPin, MessageCircle } from 'lucide-react'
 import Logo from '../ui/Logo.jsx'
 import { useWhatsApp } from '../WhatsAppProvider.jsx'
 import { COMPANY_INFO } from '../../data/catalog.js'
+import { LANDING_PAGES } from '../../data/landing.js'
 import { buildGeneralMessage } from '../../lib/whatsapp.js'
 
 export default function Footer() {
@@ -11,11 +12,25 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-line pb-28 pt-12 text-sm sm:pb-12">
-      <div className="container-page grid gap-10 md:grid-cols-[1.2fr_1fr_1fr]">
+      <div className="container-page grid gap-10 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr]">
         <div>
           <Logo />
           <p className="mt-4 max-w-sm leading-relaxed text-muted">{COMPANY_INFO.description}</p>
         </div>
+        <nav aria-labelledby="footer-layanan">
+          <h2 id="footer-layanan" className="mb-2 text-base font-bold">
+            Layanan
+          </h2>
+          <ul>
+            {LANDING_PAGES.map((page) => (
+              <li key={page.slug}>
+                <a href={`/${page.slug}`} className="block py-1.5 hover:text-accent">
+                  {page.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <div>
           <h2 className="mb-2 text-base font-bold">Kontak</h2>
           <button type="button" onClick={() => send(buildGeneralMessage(), 'footer')} className={`${row} text-left hover:text-accent`}>

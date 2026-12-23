@@ -14,7 +14,9 @@ const LINKS = [
   { href: '#faq', label: 'FAQ' },
 ]
 
-export default function Header() {
+/** `home` false di halaman layanan: tautan bagian diarahkan ke halaman utama. */
+export default function Header({ home = true }) {
+  const prefix = home ? '' : '/'
   const [open, setOpen] = useState(false)
   const send = useWhatsApp()
 
@@ -33,12 +35,12 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-canvas/95">
       <div className="container-page flex h-16 items-center justify-between gap-6">
-        <a href="#beranda">
+        <a href={home ? '#beranda' : '/'} aria-label={home ? undefined : 'Kembali ke halaman utama'}>
           <Logo />
         </a>
         <nav aria-label="Navigasi utama" className="hidden items-center gap-1 lg:flex">
           {LINKS.map((link) => (
-            <a key={link.href} href={link.href} className="rounded-lg px-3 py-2 text-sm font-medium text-body hover:text-accent">
+            <a key={link.href} href={prefix + link.href} className="rounded-lg px-3 py-2 text-sm font-medium text-body hover:text-accent">
               {link.label}
             </a>
           ))}
@@ -67,7 +69,7 @@ export default function Header() {
             {LINKS.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+                href={prefix + link.href}
                 onClick={() => setOpen(false)}
                 className="border-b border-line/70 py-3.5 text-lg font-semibold text-heading"
               >

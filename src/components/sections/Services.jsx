@@ -5,6 +5,7 @@ import Photo from '../ui/Photo.jsx'
 import ServiceIcon from '../ui/ServiceIcon.jsx'
 import Tabs, { tabPanelProps } from '../ui/Tabs.jsx'
 import { SERVICES } from '../../data/catalog.js'
+import { LANDING_PAGES } from '../../data/landing.js'
 
 const TABS = [
   { id: 'web', label: 'Web & App Development' },
@@ -58,6 +59,17 @@ export default function Services({ onEstimate, onRequest }) {
             {tab === 'web' ? 'Hitung estimasi web & aplikasi' : 'Hitung estimasi jaringan & CCTV'}
             <ArrowRight className="size-4" aria-hidden="true" />
           </a>
+          <p className="mt-5 leading-relaxed text-muted">
+            Selengkapnya:{' '}
+            {LANDING_PAGES.filter((page) => page.category === tab).map((page, index) => (
+              <span key={page.slug}>
+                {index > 0 && ' · '}
+                <a href={`/${page.slug}`} className="font-semibold text-accent underline underline-offset-2 hover:text-accent-strong">
+                  {page.name}
+                </a>
+              </span>
+            ))}
+          </p>
         </div>
       </div>
     </section>

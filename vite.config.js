@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { CATEGORY_LABELS, COMPANY_INFO, PACKAGES, PROMO, SERVICES, WHATSAPP_NUMBER } from './src/data/catalog.js'
 import { FAQ } from './src/data/faq.js'
+import { LANDING_PAGES } from './src/data/landing.js'
 import { getPackagePrice } from './src/lib/promo.js'
 
 const lowestPrice = Math.min(...Object.values(PACKAGES).flat().map((item) => getPackagePrice(item).price))
@@ -54,9 +55,11 @@ const jsonLd = {
 }
 
 // Halaman yang boleh muncul di Google. Demo kasir sengaja tidak dimasukkan (noindex).
+const today = new Date().toISOString().slice(0, 10)
+const sitemapUrls = [`${COMPANY_INFO.siteUrl}/`, ...LANDING_PAGES.map((page) => `${COMPANY_INFO.siteUrl}/${page.slug}`)]
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${COMPANY_INFO.siteUrl}/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>
+${sitemapUrls.map((url) => `  <url><loc>${url}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
 </urlset>
 `
 const robots = `User-agent: *\nAllow: /\n\nSitemap: ${COMPANY_INFO.siteUrl}/sitemap.xml\n`
@@ -79,5 +82,5 @@ const seoFromCatalog = {
 
 export default defineConfig({
   plugins: [react(), seoFromCatalog],
-  build: { rolldownOptions: { input: ['index.html', 'demo/kasir/index.html'] } },
+  build: { rolldownOptions: { input: ['index.html', 'landing.html', 'demo/kasir/index.html'] } },
 })

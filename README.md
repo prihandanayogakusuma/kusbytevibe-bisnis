@@ -18,6 +18,7 @@ Cari kata `GANTI` di `src/data/`:
 - `works.js`: hasil karya. Demo kasir ada di `src/demo/` dan dibuka di `/demo/kasir/`
 - `photos.js`: daftar foto stok di `public/images/`. Ganti dengan foto tim sendiri bila sudah ada
 - `faq.js`: kebijakan survei, garansi, dan termin
+- `landing.js`: halaman layanan (`/jasa-pembuatan-website` dan lainnya). Tambah satu objek untuk halaman baru; sitemap dan footer ikut otomatis. Di mode dev buka `/landing.html?page=<slug>`
 
 Meta tag dan JSON-LD di `index.html` mengambil domain dan kontak dari `catalog.js` saat build.
 `npm run build` juga me-render halaman jadi HTML statis (`scripts/prerender.js`) supaya isinya langsung terbaca Google.

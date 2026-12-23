@@ -29,6 +29,9 @@ export function buildLeadMessage({ name, business, location, category, details =
 export const buildGeneralMessage = () =>
   `Halo ${COMPANY_INFO.name}, saya ingin konsultasi gratis mengenai kebutuhan website/aplikasi atau jaringan/CCTV. Terima kasih.`
 
+export const buildServiceMessage = (serviceName) =>
+  `Halo ${COMPANY_INFO.name}, saya ingin konsultasi gratis tentang *${serviceName}*. Terima kasih.`
+
 export const buildPackageMessage = (packageName, price) =>
   `Halo ${COMPANY_INFO.name}, saya tertarik dengan *${packageName}* (${price}). Mohon info detail dan jadwal pengerjaannya. Terima kasih.`
 

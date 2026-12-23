@@ -7,12 +7,13 @@ const PILLARS = [
   { icon: FileCheck, title: 'Invoice & Penawaran Resmi (BoQ)', text: 'Transparan untuk kebutuhan B2B dan instansi.' },
 ]
 
-export default function TrustStrip() {
+/** `subject` di tengah kalimat, misalnya 'jasa pasang CCTV'. */
+export default function TrustStrip({ subject = 'jasa website' }) {
   return (
     <section aria-labelledby="jaminan" className="border-y border-line bg-surface/50">
       <div className="container-page py-8">
         <h2 id="jaminan" className="mb-6 text-sm font-semibold text-muted">
-          Jasa website terpercaya dimulai dari jaminan yang tertulis:
+          {subject.charAt(0).toUpperCase() + subject.slice(1)} terpercaya dimulai dari jaminan yang tertulis:
         </h2>
         <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
           {PILLARS.map(({ icon: Icon, title, text }) => (
