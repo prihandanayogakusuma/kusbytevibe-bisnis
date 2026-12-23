@@ -19,6 +19,8 @@ export default function RevealPhoto({ className, ...photo }) {
   const canvas = useRef(null)
   const stroke = useRef(null)
   const frame = useRef(0)
+  // Jenis input terakhir dari pointerdown. Event click di Safari iPhone tidak membawa pointerType.
+  const pointer = useRef('mouse')
 
   useEffect(() => () => cancelAnimationFrame(frame.current), [])
 
@@ -126,8 +128,8 @@ export default function RevealPhoto({ className, ...photo }) {
     setView('photo')
   }
 
-  const tap = (event) => {
-    if (event.nativeEvent.pointerType !== 'touch') return
+  const tap = () => {
+    if (pointer.current === 'mouse') return
     cancelAnimationFrame(frame.current)
     stroke.current = null
     if (view !== 'photo') setView('photo')
@@ -139,6 +141,7 @@ export default function RevealPhoto({ className, ...photo }) {
     <div
       ref={box}
       data-view={view}
+      onPointerDown={(event) => (pointer.current = event.pointerType)}
       onPointerEnter={start}
       onPointerMove={move}
       onPointerLeave={restore}
